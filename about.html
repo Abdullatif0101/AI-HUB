@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | AI Learning Hub</title>
+    <!-- Tailwind Script for standalone JS compilation -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#a855f7',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-[#0b0f19] text-slate-300 antialiased overflow-x-hidden relative min-h-screen flex flex-col">
+
+    <!-- Background Elements -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <div
+            class="absolute top-[20%] right-[-10%] w-[40%] h-[40%] bg-indigo-600/10 blur-[120px] rounded-full mix-blend-screen">
+        </div>
+        <div
+            class="absolute bottom-[-10%] left-[-10%] w-[40%] h-[40%] bg-purple-600/10 blur-[120px] rounded-full mix-blend-screen">
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer"
+                    onclick="window.location.href='index.html'">
+                    <div
+                        class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center shadow-lg shadow-indigo-500/30">
+                        <i class="ph ph-brain text-white text-2xl"></i>
+                    </div>
+                    <span class="font-outfit font-bold text-xl tracking-tight text-white">AI Learning<span
+                            class="text-indigo-400">Hub</span></span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="index.html" class="text-slate-300 font-medium hover:text-white transition-colors">Home</a>
+                    <a href="courses.html"
+                        class="text-slate-300 font-medium hover:text-white transition-colors">Courses</a>
+                    <a href="instructor.html"
+                        class="text-slate-300 font-medium hover:text-white transition-colors">Instructors</a>
+                    <a href="about.html"
+                        class="text-white font-medium hover:text-indigo-400 transition-colors">About</a>
+                    <a href="contact.html"
+                        class="text-slate-300 font-medium hover:text-white transition-colors">Contact</a>
+                </div>
+
+                <!-- Auth Buttons -->
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="login.html" class="text-slate-300 hover:text-white font-medium transition-colors">Log
+                        In</a>
+                    <a href="login.html?mode=register" class="btn-primary py-2 px-5 text-sm">Get Started</a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-300 hover:text-white focus:outline-none">
+                        <i class="ph ph-list text-3xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass border-t border-white/5 absolute w-full left-0 top-20">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="index.html"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-white hover:bg-white/5">Home</a>
+                <a href="courses.html"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-white hover:bg-white/5">Courses</a>
+                <a href="instructor.html"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-white hover:bg-white/5">Instructors</a>
+                <a href="about.html"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-white bg-white/5">About</a>
+                <a href="contact.html"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-white hover:bg-white/5">Contact</a>
+                <div class="pt-4 flex flex-col gap-3">
+                    <a href="login.html"
+                        class="block w-full text-center px-4 py-3 rounded-xl border border-white/10 text-white font-medium">Log
+                        In</a>
+                    <a href="login.html?mode=register" class="block w-full text-center btn-primary">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow z-10 relative mt-20">
+
+        <!-- Header Section -->
+        <section class="py-20 border-b border-white/5 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+                <h1 class="text-4xl md:text-5xl font-bold font-outfit mb-4">The Vision Behind <span
+                        class="gradient-text">AI Learning Hub</span></h1>
+                <p class="text-slate-400 max-w-2xl mx-auto text-lg">Breaking the barrier to entry for students
+                    everywhere.</p>
+            </div>
+        </section>
+
+        <!-- About Abdul Latif Section -->
+        <section class="py-24 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid md:grid-cols-2 gap-16 items-center">
+
+                    <!-- Image / Profile Card -->
+                    <div class="relative group">
+                        <!-- Decorative glow behind image -->
+                        <div
+                            class="absolute -inset-4 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-3xl blur-xl opacity-20 group-hover:opacity-40 transition-opacity duration-500">
+                        </div>
+
+                        <!-- Profile Card container -->
+                        <div class="relative glass-card rounded-3xl p-2 border border-white/10 shadow-2xl">
+                            <!-- In a real scenario this would be Abdul Latif's picture -->
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=800"
+                                alt="Abdul Latif"
+                                class="w-full h-[500px] object-cover rounded-2xl grayscale hover:grayscale-0 transition-all duration-700">
+
+                            <!-- Floating Badge -->
+                            <div
+                                class="absolute bottom-8 -right-8 glass rounded-2xl p-4 shadow-xl border border-white/20 animate-float shadow-indigo-500/20">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center text-white text-xl shadow-lg">
+                                        <i class="ph-fill ph-student"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-400 font-medium">Student & Founder</p>
+                                        <p class="text-white font-bold">IUB Scholar</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Text Profile -->
+                    <div class="space-y-6">
+                        <div
+                            class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card border-purple-500/30 text-purple-300 text-sm font-medium mb-2">
+                            <i class="ph-fill ph-code text-lg"></i> Meet the Creator
+                        </div>
+
+                        <h2 class="text-3xl md:text-4xl font-bold text-white font-outfit">Hi, I'm <span
+                                class="text-indigo-400">Abdul Latif</span></h2>
+                        <h3 class="text-xl text-slate-300 font-medium border-l-4 border-indigo-500 pl-4 py-1">AI Student
+                            at the Islamia University of Bahawalpur (IUB)</h3>
+
+                        <div class="text-slate-400 space-y-4 leading-relaxed mt-6">
+                            <p>
+                                When I started my journey into Artificial Intelligence and Full-Stack Development, I
+                                realized how fragmented and intimidating technical education can be. So many passionate
+                                students want to build the future but are lost on where to start.
+                            </p>
+                            <p>
+                                This inspired me to create the <strong>AI Learning Hub</strong>. A centralized,
+                                beautifully engineered platform where anyone can transform their curiosity into tangible
+                                skills.
+                            </p>
+                            <p>
+                                Whether you're interested in structuring Neural Networks, styling robust user interfaces
+                                with Tailwind CSS, or understanding back-end infrastructure, our curated roadmap makes
+                                the hardest concepts easily digestible. We want to bridge the gap between abstract
+                                university theory and practical industry applications.
+                            </p>
+                        </div>
+
+                        <div class="flex gap-4 pt-6">
+                            <a href="#"
+                                class="w-12 h-12 rounded-full glass-card border-white/10 flex items-center justify-center text-slate-300 hover:text-white hover:border-indigo-500/50 transition-colors group">
+                                <i
+                                    class="ph-fill ph-linkedin-logo text-2xl group-hover:scale-110 transition-transform"></i>
+                            </a>
+                            <a href="#"
+                                class="w-12 h-12 rounded-full glass-card border-white/10 flex items-center justify-center text-slate-300 hover:text-white hover:border-indigo-500/50 transition-colors group">
+                                <i
+                                    class="ph-fill ph-github-logo text-2xl group-hover:scale-110 transition-transform"></i>
+                            </a>
+                            <a href="#"
+                                class="w-12 h-12 rounded-full glass-card border-white/10 flex items-center justify-center text-slate-300 hover:text-white hover:border-indigo-500/50 transition-colors group">
+                                <i
+                                    class="ph-fill ph-twitter-logo text-2xl group-hover:scale-110 transition-transform"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission -->
+        <section class="py-24 bg-slate-900/30 border-y border-white/5 relative">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <i class="ph ph-quotes text-5xl text-indigo-500/30 mb-6 inline-block animate-pulse"></i>
+                <h3 class="text-2xl md:text-3xl font-medium text-slate-300 leading-relaxed font-outfit">
+                    "Innovation happens when education becomes accessible. Our mission is to democratize high-end tech
+                    education, providing <span class="text-white font-bold glow">structured paths</span> rather than
+                    aimless searching."
+                </h3>
+                <div class="mt-8">
+                    <p class="text-white font-bold">Abdul Latif</p>
+                    <p class="text-indigo-400 text-sm">Founder, AI Learning Hub</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#0b0f19] border-t border-white/5 pt-16 pb-8 z-10 relative mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+
+                <div class="col-span-1 md:col-span-1 lg:col-span-1">
+                    <div class="flex items-center gap-2 mb-6">
+                        <div
+                            class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center">
+                            <i class="ph ph-brain text-white text-xl"></i>
+                        </div>
+                        <span class="font-outfit font-bold text-lg text-white">AI Learning<span
+                                class="text-indigo-400">Hub</span></span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                        Empowering students to master Artificial Intelligence, Web Development, and modern programming
+                        through structured, expert-led courses.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#"
+                            class="w-10 h-10 rounded-full glass-card flex items-center justify-center text-slate-400 hover:text-white transition-colors"><i
+                                class="ph-fill ph-twitter-logo text-lg"></i></a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full glass-card flex items-center justify-center text-slate-400 hover:text-white transition-colors"><i
+                                class="ph-fill ph-github-logo text-lg"></i></a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full glass-card flex items-center justify-center text-slate-400 hover:text-white transition-colors"><i
+                                class="ph-fill ph-linkedin-logo text-lg"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6 font-outfit">Platform</h4>
+                    <ul class="space-y-4">
+                        <li><a href="courses.html"
+                                class="text-slate-400 hover:text-indigo-400 text-sm transition-colors">All Courses</a>
+                        </li>
+                        <li><a href="dashboard.html"
+                                class="text-slate-400 hover:text-indigo-400 text-sm transition-colors">Student
+                                Dashboard</a></li>
+                        <li><a href="#"
+                                class="text-slate-400 hover:text-indigo-400 text-sm transition-colors">Certificates</a>
+                        </li>
+                        <li><a href="#"
+                                class="text-slate-400 hover:text-indigo-400 text-sm transition-colors">Pricing</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6 font-outfit">Company</h4>
+                    <ul class="space-y-4">
+                        <li><a href="about.html" class="text-indigo-400 text-sm transition-colors">About Us</a></li>
+                        <li><a href="instructor.html"
+                                class="text-slate-400 hover:text-indigo-400 text-sm transition-colors">Instructors</a>
+                        </li>
+                        <li><a href="contact.html"
+                                class="text-slate-400 hover:text-indigo-400 text-sm transition-colors">Contact</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-indigo-400 text-sm transition-colors">Privacy
+                                Policy</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6 font-outfit">Newsletter</h4>
+                    <p class="text-slate-400 text-sm mb-4">Subscribe to get the latest courses and tech news.</p>
+                    <form class="flex flex-col gap-2">
+                        <input type="email" placeholder="Email Address"
+                            class="bg-slate-900 border border-slate-700/50 rounded-lg px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors">
+                        <button type="submit" class="btn-primary py-3 w-full text-sm">Subscribe</button>
+                    </form>
+                </div>
+
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-slate-500 text-sm text-center md:text-left">
+                    &copy; 2026 AI Learning Hub. Created by Abdul Latif.
+                </p>
+                <div class="flex items-center gap-6 text-sm text-slate-500 relative shrink-0">
+                    <span>Build the Future.</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+
+</html>

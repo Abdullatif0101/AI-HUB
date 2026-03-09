@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | AI Learning Hub</title>
+    <!-- Tailwind Script -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- html2pdf for Certificate Download -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#a855f7',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-[#0b0f19] text-slate-300 antialiased overflow-x-hidden relative min-h-screen flex flex-col">
+
+    <!-- Background Elements -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <div
+            class="absolute top-[-10%] right-[-10%] w-[40%] h-[40%] bg-indigo-600/10 blur-[120px] rounded-full mix-blend-screen">
+        </div>
+        <div
+            class="absolute bottom-[-10%] left-[-10%] w-[40%] h-[40%] bg-purple-600/10 blur-[120px] rounded-full mix-blend-screen">
+        </div>
+    </div>
+
+    <!-- Navigation (Logged In State) -->
+    <nav class="fixed w-full z-50 glass transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer"
+                    onclick="window.location.href='index.html'">
+                    <div
+                        class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center shadow-lg shadow-indigo-500/30">
+                        <i class="ph ph-brain text-white text-2xl"></i>
+                    </div>
+                    <span class="font-outfit font-bold text-xl tracking-tight text-white">AI Learning<span
+                            class="text-indigo-400">Hub</span></span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="dashboard.html" class="text-white font-medium hover:text-indigo-400 transition-colors">My
+                        Learning</a>
+                    <a href="courses.html" class="text-slate-300 font-medium hover:text-white transition-colors">Browse
+                        Courses</a>
+                    <a href="instructor.html"
+                        class="text-slate-300 font-medium hover:text-white transition-colors">Mentors</a>
+                </div>
+
+                <!-- User Profile Dropdown -->
+                <div class="hidden md:flex items-center gap-4">
+                    <button class="relative p-2 text-slate-400 hover:text-white transition-colors">
+                        <i class="ph ph-bell text-xl"></i>
+                        <span class="absolute top-1 right-2 w-2 h-2 bg-red-500 rounded-full"></span>
+                    </button>
+                    <div class="flex items-center gap-3 pl-4 border-l border-white/10 cursor-pointer">
+                        <div class="text-right">
+                            <p class="text-sm font-bold text-white">John Doe</p>
+                            <p class="text-xs text-indigo-400">Student</p>
+                        </div>
+                        <img src="https://i.pravatar.cc/150?img=11" alt="Profile"
+                            class="w-10 h-10 rounded-xl border border-white/10">
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center gap-4">
+                    <img src="https://i.pravatar.cc/150?img=11" alt="Profile"
+                        class="w-8 h-8 rounded-lg border border-white/10">
+                    <button id="mobile-menu-btn" class="text-slate-300 hover:text-white focus:outline-none">
+                        <i class="ph ph-list text-3xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Placeholder -->
+        <div id="mobile-menu" class="hidden md:hidden glass border-t border-white/5 absolute w-full left-0 top-20">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="dashboard.html"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-white bg-white/5">My Learning</a>
+                <a href="courses.html"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-white hover:bg-white/5">Browse
+                    Courses</a>
+                <a href="index.html"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-white hover:bg-white/5">Sign
+                    Out</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Dashboard Content -->
+    <main class="flex-grow z-10 relative mt-20 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Dashboard Header -->
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
+                <div>
+                    <h1 class="text-3xl md:text-4xl font-bold text-white font-outfit mb-2">Welcome back, <span
+                            class="text-indigo-400">John</span> &#128075;</h1>
+                    <p class="text-slate-400">Continue your journey and track your progress.</p>
+                </div>
+                <div class="flex gap-4">
+                    <div class="glass-card px-4 py-2 rounded-xl border border-white/5 flex items-center gap-3">
+                        <div
+                            class="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center">
+                            <i class="ph-fill ph-target"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-400 font-medium">Daily Goal</p>
+                            <p class="text-white font-bold text-sm">2/3 Hrs</p>
+                        </div>
+                    </div>
+                    <div class="glass-card px-4 py-2 rounded-xl border border-white/5 flex items-center gap-3">
+                        <div
+                            class="w-8 h-8 rounded-lg bg-yellow-500/20 text-yellow-500 flex items-center justify-center">
+                            <i class="ph-fill ph-fire"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-400 font-medium">Streak</p>
+                            <p class="text-white font-bold text-sm">5 Days</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- In Progress Section -->
+            <div class="mb-12">
+                <h2 class="text-2xl font-bold text-white font-outfit mb-6 flex items-center gap-2">
+                    <i class="ph-fill ph-play-circle text-indigo-400"></i> Continue Learning
+                </h2>
+
+                <div class="grid md:grid-cols-2 gap-8">
+
+                    <!-- Active Course Card -->
+                    <div
+                        class="glass-card rounded-2xl p-6 border border-indigo-500/30 shadow-lg shadow-indigo-500/10 flex flex-col sm:flex-row gap-6 items-center">
+                        <div
+                            class="w-full sm:w-1/3 aspect-video sm:aspect-square rounded-xl overflow-hidden shrink-0 relative">
+                            <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=400"
+                                alt="Course" class="w-full h-full object-cover opacity-80">
+                            <div
+                                class="absolute inset-0 flex items-center justify-center bg-black/40 group cursor-pointer">
+                                <i
+                                    class="ph-fill ph-play text-4xl text-white group-hover:scale-110 transition-transform"></i>
+                            </div>
+                        </div>
+                        <div class="w-full sm:w-2/3 flex flex-col justify-center">
+                            <div class="text-xs font-bold text-indigo-400 uppercase tracking-widest mb-1">Artificial
+                                Intelligence</div>
+                            <h3 class="text-xl font-bold text-white mb-2">Introduction to Applied AI</h3>
+                            <p class="text-sm text-slate-400 mb-6">Module 3: Understanding Neural Networks</p>
+
+                            <div class="space-y-2">
+                                <div class="flex justify-between text-sm font-medium">
+                                    <span class="text-slate-300">Overall Progress</span>
+                                    <span class="text-indigo-400">45%</span>
+                                </div>
+                                <div class="w-full bg-slate-900 rounded-full h-2">
+                                    <div class="bg-gradient-to-r from-indigo-500 to-purple-500 h-2 rounded-full"
+                                        style="width: 45%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Enrolled Course (Not Started) -->
+                    <div
+                        class="glass-card rounded-2xl p-6 border border-white/5 flex flex-col sm:flex-row gap-6 items-center opacity-80 hover:opacity-100 transition-opacity">
+                        <div class="w-full sm:w-1/3 aspect-video sm:aspect-square rounded-xl overflow-hidden shrink-0">
+                            <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&q=80&w=400"
+                                alt="Course" class="w-full h-full object-cover">
+                        </div>
+                        <div class="w-full sm:w-2/3 flex flex-col justify-center">
+                            <div class="text-xs font-bold text-blue-400 uppercase tracking-widest mb-1">Programming
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Python for Data Science</h3>
+                            <p class="text-sm text-slate-400 mb-6">Not started yet. Ready when you are!</p>
+
+                            <div class="space-y-2">
+                                <div class="flex justify-between text-sm font-medium">
+                                    <span class="text-slate-300">Overall Progress</span>
+                                    <span class="text-slate-500">0%</span>
+                                </div>
+                                <div class="w-full bg-slate-900 rounded-full h-2">
+                                    <div class="bg-blue-500 h-2 rounded-full" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Completed & Certificates -->
+            <div>
+                <h2 class="text-2xl font-bold text-white font-outfit mb-6 flex items-center gap-2">
+                    <i class="ph-fill ph-certificate text-green-400"></i> Completed Courses & Certificates
+                </h2>
+
+                <div class="grid md:grid-cols-3 gap-6">
+
+                    <!-- Completed Course Card -->
+                    <div class="glass-card rounded-2xl p-6 border border-green-500/20 relative overflow-hidden group">
+                        <div
+                            class="absolute top-0 right-0 w-24 h-24 bg-green-500/10 rounded-bl-full z-0 group-hover:bg-green-500/20 transition-colors">
+                        </div>
+                        <i class="ph-fill ph-check-circle text-green-500 absolute top-4 right-4 text-2xl z-10"></i>
+
+                        <div class="relative z-10 mb-6">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center mb-4">
+                                <i class="ph ph-code text-2xl"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-1">HTML & CSS Fundamentals</h3>
+                            <p class="text-sm text-slate-400">Completed on: Oct 12, 2025</p>
+                        </div>
+
+                        <button onclick="downloadCertificate('HTML & CSS Fundamentals', 'John Doe')"
+                            class="w-full py-2.5 rounded-xl bg-green-500/10 hover:bg-green-500/20 text-green-400 border border-green-500/30 text-sm font-medium transition-colors flex items-center justify-center gap-2 z-10 relative">
+                            Download Certificate <i class="ph-bold ph-download-simple"></i>
+                        </button>
+                    </div>
+
+                    <!-- Add new course prompt -->
+                    <a href="courses.html"
+                        class="glass-card rounded-2xl p-6 border border-dashed border-white/20 hover:border-indigo-500/50 flex flex-col items-center justify-center text-center group transition-colors min-h-[200px]">
+                        <div
+                            class="w-12 h-12 rounded-full bg-white/5 group-hover:bg-indigo-500/10 flex items-center justify-center text-slate-400 group-hover:text-indigo-400 mb-3 transition-colors">
+                            <i class="ph ph-plus text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-1">Discover More</h3>
+                        <p class="text-sm text-slate-400">Enroll in a new course to continue learning.</p>
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Hidden Certificate Template for PDF Generation -->
+    <div id="certificate-template" style="display: none;">
+        <div
+            style="width: 800px; height: 600px; padding: 40px; text-align: center; border: 10px solid #6366f1; background-color: #0b0f19; color: #f1f5f9; font-family: sans-serif; position: relative;">
+            <div
+                style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(circle, rgba(99,102,241,0.1) 0%, rgba(11,15,25,1) 100%);">
+            </div>
+            <div
+                style="position: relative; z-index: 10; border: 2px solid #334155; padding: 40px; height: 100%; box-sizing: border-box;">
+                <h1 style="font-size: 48px; color: #818cf8; margin-bottom: 10px;">Certificate of Completion</h1>
+                <p style="font-size: 18px; color: #94a3b8; margin-bottom: 40px;">This certifies that</p>
+                <h2 id="cert-name"
+                    style="font-size: 36px; padding-bottom: 10px; border-bottom: 2px solid #6366f1; display: inline-block; margin-bottom: 40px; color: #fff;">
+                </h2>
+                <p style="font-size: 18px; color: #94a3b8; margin-bottom: 20px;">has successfully completed the course:
+                </p>
+                <h3 id="cert-course" style="font-size: 28px; color: #a855f7; margin-bottom: 50px;"></h3>
+
+                <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 60px;">
+                    <div>
+                        <div style="border-bottom: 1px solid #475569; width: 150px; margin-bottom: 5px;"></div>
+                        <p style="font-size: 14px; color: #64748b;">Date</p>
+                    </div>
+                    <div style="text-align: right;">
+                        <h4 style="color: #6366f1; font-size: 20px; font-weight: bold; margin-bottom: 5px;">AI Learning
+                            Hub</h4>
+                        <p style="font-size: 14px; color: #64748b;">Abdul Latif - Founder</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-[#0b0f19] border-t border-white/5 pt-8 pb-8 z-10 relative mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-slate-500 text-sm text-center md:text-left">
+                    &copy; 2026 AI Learning Hub. Created by Abdul Latif.
+                </p>
+                <div class="flex items-center gap-6 text-sm text-slate-500 relative shrink-0">
+                    <a href="index.html" class="hover:text-white transition-colors">Sign Out</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+    <script>
+        // Simple client-side PDF generation for certificate
+        function downloadCertificate(courseName, studentName) {
+            // Populate template
+            const template = document.getElementById('certificate-template');
+            template.style.display = 'block'; // Show temporarily
+
+            document.getElementById('cert-name').innerText = studentName;
+            document.getElementById('cert-course').innerText = courseName;
+
+            // Set options for html2pdf
+            const opt = {
+                margin: 0,
+                filename: `Certificate-${courseName.replace(/\s+/g, '-')}.pdf`,
+                image: { type: 'jpeg', quality: 1 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'px', format: [800, 600], orientation: 'landscape' }
+            };
+
+            // Generate PDF
+            const element = template.children[0];
+            html2pdf().set(opt).from(element).save().then(() => {
+                // Hide template again
+                template.style.display = 'none';
+            });
+        }
+    </script>
+</body>
+
+</html>

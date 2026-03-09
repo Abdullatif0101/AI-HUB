@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Courses | AI Learning Hub</title>
+    <!-- Tailwind Script -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#a855f7',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-[#0b0f19] text-slate-300 antialiased overflow-x-hidden relative min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer"
+                    onclick="window.location.href='index.html'">
+                    <div
+                        class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center shadow-lg shadow-indigo-500/30">
+                        <i class="ph ph-brain text-white text-2xl"></i>
+                    </div>
+                    <span class="font-outfit font-bold text-xl tracking-tight text-white">AI Learning<span
+                            class="text-indigo-400">Hub</span></span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="index.html" class="text-slate-300 font-medium hover:text-white transition-colors">Home</a>
+                    <a href="courses.html"
+                        class="text-white font-medium hover:text-indigo-400 transition-colors">Courses</a>
+                    <a href="instructor.html"
+                        class="text-slate-300 font-medium hover:text-white transition-colors">Instructors</a>
+                    <a href="about.html" class="text-slate-300 font-medium hover:text-white transition-colors">About</a>
+                    <a href="contact.html"
+                        class="text-slate-300 font-medium hover:text-white transition-colors">Contact</a>
+                </div>
+
+                <!-- Auth Buttons -->
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="login.html" class="text-slate-300 hover:text-white font-medium transition-colors">Log
+                        In</a>
+                    <a href="login.html?mode=register" class="btn-primary py-2 px-5 text-sm">Get Started</a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-300 hover:text-white focus:outline-none">
+                        <i class="ph ph-list text-3xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass border-t border-white/5 absolute w-full left-0 top-20">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="index.html"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-white hover:bg-white/5">Home</a>
+                <a href="courses.html"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-white bg-white/5">Courses</a>
+                <a href="instructor.html"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-white hover:bg-white/5">Instructors</a>
+                <a href="about.html"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-white hover:bg-white/5">About</a>
+                <a href="contact.html"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-white hover:bg-white/5">Contact</a>
+                <div class="pt-4 flex flex-col gap-3">
+                    <a href="login.html"
+                        class="block w-full text-center px-4 py-3 rounded-xl border border-white/10 text-white font-medium">Log
+                        In</a>
+                    <a href="login.html?mode=register" class="block w-full text-center btn-primary">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow z-10 relative mt-20">
+
+        <!-- Header Section -->
+        <section class="py-20 border-b border-white/10 bg-gradient-to-b from-indigo-900/20 to-transparent">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl md:text-5xl font-bold font-outfit mb-6 text-white">Explore Our <span
+                        class="gradient-text">Premium Courses</span></h1>
+                <p class="text-slate-400 max-w-2xl mx-auto text-lg mb-10">Step-by-step tracks to take you from beginner
+                    to industry-ready expert.</p>
+
+                <!-- Filters -->
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button class="px-6 py-2 rounded-full bg-indigo-600 text-white font-medium transition-colors">All
+                        Courses</button>
+                    <button
+                        class="px-6 py-2 rounded-full glass-card hover:bg-white/10 text-slate-300 font-medium transition-colors">Artificial
+                        Intelligence</button>
+                    <button
+                        class="px-6 py-2 rounded-full glass-card hover:bg-white/10 text-slate-300 font-medium transition-colors">Web
+                        Development</button>
+                    <button
+                        class="px-6 py-2 rounded-full glass-card hover:bg-white/10 text-slate-300 font-medium transition-colors">Python</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Course Grid -->
+        <section class="py-20 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                    <!-- Course Card 1 -->
+                    <div class="glass-card rounded-2xl overflow-hidden group flex flex-col h-full">
+                        <div class="h-48 bg-gradient-to-br from-indigo-900 to-slate-800 relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=800"
+                                alt="AI Course"
+                                class="w-full h-full object-cover mix-blend-overlay group-hover:scale-110 transition-transform duration-500">
+                            <div
+                                class="absolute top-4 left-4 bg-indigo-500 text-white text-xs font-bold px-3 py-1 rounded-full">
+                                Artificial Intelligence</div>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col justify-between">
+                            <div>
+                                <h3
+                                    class="text-xl font-bold text-white mb-2 group-hover:text-indigo-400 transition-colors">
+                                    Introduction to Applied AI</h3>
+                                <p class="text-slate-400 text-sm mb-4 line-clamp-3">Master the foundations of Artificial
+                                    Intelligence. Understand neural networks, model training, and integrate AI logic
+                                    into applications seamlessly.</p>
+
+                                <div class="space-y-2 mb-6 text-sm text-slate-300">
+                                    <div class="flex items-center gap-2"><i class="ph ph-clock text-indigo-400"></i> 12
+                                        Weeks</div>
+                                    <div class="flex items-center gap-2"><i class="ph ph-books text-purple-400"></i> 40
+                                        Lessons</div>
+                                    <div class="flex items-center gap-2"><i class="ph ph-chart-bar text-pink-400"></i>
+                                        Intermediate</div>
+                                </div>
+                            </div>
+
+                            <div class="mt-auto">
+                                <div class="flex items-center justify-between pt-4 border-t border-white/5 mb-4">
+                                    <div class="flex items-center gap-2 text-sm text-slate-300">
+                                        <i class="ph-fill ph-star text-yellow-500"></i> 4.9 (120 reviews)
+                                    </div>
+                                    <span class="text-white font-bold text-xl">$49.99</span>
+                                </div>
+                                <a href="login.html" class="block w-full text-center btn-primary py-2.5">Enroll Now</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Course Card 2 -->
+                    <div class="glass-card rounded-2xl overflow-hidden group flex flex-col h-full">
+                        <div class="h-48 bg-gradient-to-br from-purple-900 to-slate-800 relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=800"
+                                alt="Web Dev Course"
+                                class="w-full h-full object-cover mix-blend-overlay group-hover:scale-110 transition-transform duration-500">
+                            <div
+                                class="absolute top-4 left-4 bg-purple-500 text-white text-xs font-bold px-3 py-1 rounded-full">
+                                Web Development</div>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col justify-between">
+                            <div>
+                                <h3
+                                    class="text-xl font-bold text-white mb-2 group-hover:text-purple-400 transition-colors">
+                                    Full-Stack Web Bootcamp</h3>
+                                <p class="text-slate-400 text-sm mb-4 line-clamp-3">Build modern, responsive, and
+                                    stunning web apps. Covers HTML5, CSS3, Tailwind CSS, JavaScript (ES6+), and backend
+                                    database connections.</p>
+
+                                <div class="space-y-2 mb-6 text-sm text-slate-300">
+                                    <div class="flex items-center gap-2"><i class="ph ph-clock text-indigo-400"></i> 10
+                                        Weeks</div>
+                                    <div class="flex items-center gap-2"><i class="ph ph-books text-purple-400"></i> 85
+                                        Lessons</div>
+                                    <div class="flex items-center gap-2"><i class="ph ph-chart-bar text-pink-400"></i>
+                                        Beginner Friendly</div>
+                                </div>
+                            </div>
+
+                            <div class="mt-auto">
+                                <div class="flex items-center justify-between pt-4 border-t border-white/5 mb-4">
+                                    <div class="flex items-center gap-2 text-sm text-slate-300">
+                                        <i class="ph-fill ph-star text-yellow-500"></i> 4.8 (85 reviews)
+                                    </div>
+                                    <span class="text-white font-bold text-xl">Free</span>
+                                </div>
+                                <a href="login.html"
+                                    class="block w-full text-center btn-outline hover:bg-purple-500/10 hover:border-purple-500/50 hover:text-purple-300 py-2.5">Start
+                                    For Free</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Course Card 3 -->
+                    <div class="glass-card rounded-2xl overflow-hidden group flex flex-col h-full">
+                        <div class="h-48 bg-gradient-to-br from-blue-900 to-slate-800 relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&q=80&w=800"
+                                alt="Python Course"
+                                class="w-full h-full object-cover mix-blend-overlay group-hover:scale-110 transition-transform duration-500">
+                            <div
+                                class="absolute top-4 left-4 bg-blue-500 text-white text-xs font-bold px-3 py-1 rounded-full">
+                                Programming</div>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col justify-between">
+                            <div>
+                                <h3
+                                    class="text-xl font-bold text-white mb-2 group-hover:text-blue-400 transition-colors">
+                                    Python for Data Science</h3>
+                                <p class="text-slate-400 text-sm mb-4 line-clamp-3">The ultimate crash course in Python
+                                    programming specifically tailored for Data Science. Learn Pandas, NumPy, and data
+                                    visualization tools.</p>
+
+                                <div class="space-y-2 mb-6 text-sm text-slate-300">
+                                    <div class="flex items-center gap-2"><i class="ph ph-clock text-indigo-400"></i> 8
+                                        Weeks</div>
+                                    <div class="flex items-center gap-2"><i class="ph ph-books text-purple-400"></i> 32
+                                        Lessons</div>
+                                    <div class="flex items-center gap-2"><i class="ph ph-chart-bar text-pink-400"></i>
+                                        Beginner Friendly</div>
+                                </div>
+                            </div>
+
+                            <div class="mt-auto">
+                                <div class="flex items-center justify-between pt-4 border-t border-white/5 mb-4">
+                                    <div class="flex items-center gap-2 text-sm text-slate-300">
+                                        <i class="ph-fill ph-star text-yellow-500"></i> 4.9 (210 reviews)
+                                    </div>
+                                    <span class="text-white font-bold text-xl">$29.99</span>
+                                </div>
+                                <a href="login.html" class="block w-full text-center btn-primary py-2.5">Enroll Now</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Course Card 4 -->
+                    <div class="glass-card rounded-2xl overflow-hidden group flex flex-col h-full">
+                        <div class="h-48 bg-gradient-to-br from-emerald-900 to-slate-800 relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1620825937374-87fc7d62828e?auto=format&fit=crop&q=80&w=800"
+                                alt="Advanced ML Course"
+                                class="w-full h-full object-cover mix-blend-overlay group-hover:scale-110 transition-transform duration-500">
+                            <div
+                                class="absolute top-4 left-4 bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full">
+                                Artificial Intelligence</div>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col justify-between">
+                            <div>
+                                <h3
+                                    class="text-xl font-bold text-white mb-2 group-hover:text-emerald-400 transition-colors">
+                                    Advanced Machine Learning</h3>
+                                <p class="text-slate-400 text-sm mb-4 line-clamp-3">Deep dive into supervised and
+                                    unsupervised learning algorithms. Build robust models that scale and make accurate
+                                    predictions on big data.</p>
+
+                                <div class="space-y-2 mb-6 text-sm text-slate-300">
+                                    <div class="flex items-center gap-2"><i class="ph ph-clock text-indigo-400"></i> 14
+                                        Weeks</div>
+                                    <div class="flex items-center gap-2"><i class="ph ph-books text-purple-400"></i> 55
+                                        Lessons</div>
+                                    <div class="flex items-center gap-2"><i class="ph ph-chart-bar text-pink-400"></i>
+                                        Advanced</div>
+                                </div>
+                            </div>
+
+                            <div class="mt-auto">
+                                <div class="flex items-center justify-between pt-4 border-t border-white/5 mb-4">
+                                    <div class="flex items-center gap-2 text-sm text-slate-300">
+                                        <i class="ph-fill ph-star text-yellow-500"></i> 5.0 (45 reviews)
+                                    </div>
+                                    <span class="text-white font-bold text-xl">$79.99</span>
+                                </div>
+                                <a href="login.html" class="block w-full text-center btn-primary py-2.5">Enroll Now</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Pagination -->
+                <div class="mt-16 flex justify-center gap-2 text-white">
+                    <button
+                        class="w-10 h-10 rounded-xl glass-card flex items-center justify-center hover:bg-white/10 hover:text-indigo-400 transition-colors cursor-not-allowed opacity-50"><i
+                            class="ph ph-caret-left"></i></button>
+                    <button
+                        class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center font-bold">1</button>
+                    <button
+                        class="w-10 h-10 rounded-xl glass-card flex items-center justify-center hover:bg-white/10 hover:text-indigo-400 transition-colors font-medium">2</button>
+                    <button
+                        class="w-10 h-10 rounded-xl glass-card flex items-center justify-center hover:bg-white/10 hover:text-indigo-400 transition-colors"><i
+                            class="ph ph-caret-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#0b0f19] border-t border-white/5 pt-16 pb-8 z-10 relative mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-slate-500 text-sm text-center md:text-left">
+                    &copy; 2026 AI Learning Hub. Created by Abdul Latif.
+                </p>
+                <div class="flex items-center gap-6 text-sm text-slate-500 relative shrink-0">
+                    <span>Build the Future.</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+
+</html>

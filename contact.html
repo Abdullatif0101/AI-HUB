@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | AI Learning Hub</title>
+    <!-- Tailwind Script -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#a855f7',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-[#0b0f19] text-slate-300 antialiased overflow-x-hidden relative min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer"
+                    onclick="window.location.href='index.html'">
+                    <div
+                        class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center shadow-lg shadow-indigo-500/30">
+                        <i class="ph ph-brain text-white text-2xl"></i>
+                    </div>
+                    <span class="font-outfit font-bold text-xl tracking-tight text-white">AI Learning<span
+                            class="text-indigo-400">Hub</span></span>
+                </div>
+
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="index.html" class="text-slate-300 font-medium hover:text-white transition-colors">Home</a>
+                    <a href="courses.html"
+                        class="text-slate-300 font-medium hover:text-white transition-colors">Courses</a>
+                    <a href="instructor.html"
+                        class="text-slate-300 font-medium hover:text-white transition-colors">Instructors</a>
+                    <a href="about.html" class="text-slate-300 font-medium hover:text-white transition-colors">About</a>
+                    <a href="contact.html"
+                        class="text-white font-medium hover:text-indigo-400 transition-colors">Contact</a>
+                </div>
+
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="login.html" class="text-slate-300 hover:text-white font-medium transition-colors">Log
+                        In</a>
+                    <a href="login.html?mode=register" class="btn-primary py-2 px-5 text-sm">Get Started</a>
+                </div>
+
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-300 hover:text-white focus:outline-none">
+                        <i class="ph ph-list text-3xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden glass border-t border-white/5 absolute w-full left-0 top-20">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="index.html"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-white hover:bg-white/5">Home</a>
+                <a href="courses.html"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-white hover:bg-white/5">Courses</a>
+                <a href="instructor.html"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-white hover:bg-white/5">Instructors</a>
+                <a href="about.html"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-white hover:bg-white/5">About</a>
+                <a href="contact.html"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-white bg-white/5">Contact</a>
+                <div class="pt-4 flex flex-col gap-3">
+                    <a href="login.html"
+                        class="block w-full text-center px-4 py-3 rounded-xl border border-white/10 text-white font-medium">Log
+                        In</a>
+                    <a href="login.html?mode=register" class="block w-full text-center btn-primary">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow z-10 relative mt-20">
+
+        <!-- Header -->
+        <section class="py-20 border-b border-white/10 bg-gradient-to-b from-blue-900/20 to-transparent">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+                <h1 class="text-4xl md:text-5xl font-bold font-outfit mb-4">Get in <span
+                        class="text-blue-400">Touch</span></h1>
+                <p class="text-slate-400 max-w-2xl mx-auto text-lg">Have questions about our courses or platform? We're
+                    here to help.</p>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="py-24 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-16 items-start">
+
+                    <!-- Contact Info -->
+                    <div class="space-y-8">
+                        <div>
+                            <h2 class="text-3xl font-bold text-white mb-6 font-outfit">Let's talk about your future in
+                                Tech</h2>
+                            <p class="text-slate-400 leading-relaxed mb-8">
+                                Whether you're a prospective student wondering which course to take first, or an
+                                industry professional looking to partner up, drop us a message.
+                            </p>
+                        </div>
+
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-12 h-12 rounded-xl glass-card flex items-center justify-center text-blue-400 shrink-0">
+                                    <i class="ph-fill ph-envelope-simple text-2xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-bold mb-1">Email Us</h4>
+                                    <p class="text-slate-400">info@ailearninghub.com</p>
+                                    <p class="text-slate-400">support@ailearninghub.com</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-12 h-12 rounded-xl glass-card flex items-center justify-center text-purple-400 shrink-0">
+                                    <i class="ph-fill ph-map-pin text-2xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-bold mb-1">Location</h4>
+                                    <p class="text-slate-400">Islamia University of Bahawalpur (IUB)</p>
+                                    <p class="text-slate-400">Bahawalpur, Pakistan</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-12 h-12 rounded-xl glass-card flex items-center justify-center text-pink-400 shrink-0">
+                                    <i class="ph-fill ph-phone-call text-2xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-bold mb-1">Call Us</h4>
+                                    <p class="text-slate-400">+92 (300) 123-4567</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div
+                        class="glass-card rounded-[2rem] p-8 border border-white/10 shadow-2xl relative overflow-hidden group">
+                        <div
+                            class="absolute -top-24 -right-24 w-48 h-48 bg-blue-500/20 blur-[50px] rounded-full group-hover:bg-blue-500/30 transition-colors">
+                        </div>
+                        <div
+                            class="absolute -bottom-24 -left-24 w-48 h-48 bg-purple-500/20 blur-[50px] rounded-full group-hover:bg-purple-500/30 transition-colors">
+                        </div>
+
+                        <form class="space-y-6 relative z-10"
+                            onsubmit="event.preventDefault(); alert('Message Sent Successfully!');">
+                            <div class="grid grid-cols-2 gap-6">
+                                <div class="space-y-2">
+                                    <label class="text-sm font-medium text-slate-300 ml-1">First Name</label>
+                                    <input type="text" required
+                                        class="w-full bg-slate-900/50 border border-slate-700/50 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors"
+                                        placeholder="John">
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="text-sm font-medium text-slate-300 ml-1">Last Name</label>
+                                    <input type="text" required
+                                        class="w-full bg-slate-900/50 border border-slate-700/50 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors"
+                                        placeholder="Doe">
+                                </div>
+                            </div>
+
+                            <div class="space-y-2">
+                                <label class="text-sm font-medium text-slate-300 ml-1">Email Address</label>
+                                <input type="email" required
+                                    class="w-full bg-slate-900/50 border border-slate-700/50 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors"
+                                    placeholder="john@example.com">
+                            </div>
+
+                            <div class="space-y-2">
+                                <label class="text-sm font-medium text-slate-300 ml-1">Subject</label>
+                                <select
+                                    class="w-full bg-slate-900/50 border border-slate-700/50 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-indigo-500 transition-colors appearance-none"
+                                    style="background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2394a3b8%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E'); background-repeat: no-repeat; background-position: right 1rem top 50%; background-size: 0.65rem auto;">
+                                    <option value="general">General Inquiry</option>
+                                    <option value="course">Course Availability</option>
+                                    <option value="support">Technical Support</option>
+                                    <option value="partnership">Partnership</option>
+                                </select>
+                            </div>
+
+                            <div class="space-y-2">
+                                <label class="text-sm font-medium text-slate-300 ml-1">Message</label>
+                                <textarea required rows="4"
+                                    class="w-full bg-slate-900/50 border border-slate-700/50 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors resize-none"
+                                    placeholder="How can we help you?"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full btn-primary flex items-center justify-center gap-2">
+                                Send Message <i class="ph-bold ph-paper-plane-tilt"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#0b0f19] border-t border-white/5 pt-16 pb-8 z-10 relative mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-slate-500 text-sm text-center md:text-left">
+                    &copy; 2026 AI Learning Hub. Created by Abdul Latif.
+                </p>
+                <div class="flex items-center gap-6 text-sm text-slate-500 relative shrink-0">
+                    <span>Build the Future.</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+
+</html>

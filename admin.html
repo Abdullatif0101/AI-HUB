@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | AI Learning Hub</title>
+    <!-- Tailwind Script -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#a855f7',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-[#0b0f19] text-slate-300 antialiased overflow-hidden relative h-screen flex">
+
+    <!-- Sidebar Navigation -->
+    <aside
+        class="w-64 glass-card border-r border-white/5 h-full flex flex-col z-50 transition-transform duration-300 transform -translate-x-full md:translate-x-0 fixed md:relative"
+        id="admin-sidebar">
+
+        <div class="p-6 border-b border-white/5 flex items-center justify-between">
+            <div class="flex items-center gap-2 cursor-pointer" onclick="window.location.href='index.html'">
+                <div
+                    class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center shadow-lg shadow-indigo-500/30">
+                    <i class="ph ph-brain text-white text-xl"></i>
+                </div>
+                <span class="font-outfit font-bold text-lg tracking-tight text-white">Hub<span
+                        class="text-indigo-400">Admin</span></span>
+            </div>
+            <button class="md:hidden text-slate-400 hover:text-white" onclick="toggleSidebar()">
+                <i class="ph ph-x text-xl"></i>
+            </button>
+        </div>
+
+        <nav class="flex-grow py-6 px-4 space-y-2 overflow-y-auto custom-scrollbar">
+            <a href="#"
+                class="flex items-center gap-3 px-4 py-3 rounded-xl bg-indigo-500/10 text-indigo-400 font-medium border border-indigo-500/20">
+                <i class="ph-fill ph-squares-four text-lg"></i> Dashboard
+            </a>
+            <a href="#"
+                class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:text-white hover:bg-white/5 font-medium transition-colors">
+                <i class="ph ph-books text-lg"></i> Manage Courses
+            </a>
+            <a href="#"
+                class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:text-white hover:bg-white/5 font-medium transition-colors">
+                <i class="ph ph-users text-lg"></i> Students
+            </a>
+            <a href="#"
+                class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:text-white hover:bg-white/5 font-medium transition-colors">
+                <i class="ph ph-chalkboard-teacher text-lg"></i> Instructors
+            </a>
+            <a href="#"
+                class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:text-white hover:bg-white/5 font-medium transition-colors">
+                <i class="ph ph-gear text-lg"></i> Settings
+            </a>
+        </nav>
+
+        <div class="p-4 border-t border-white/5">
+            <a href="index.html"
+                class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:text-red-400 hover:bg-red-500/10 font-medium transition-colors w-full">
+                <i class="ph ph-sign-out text-lg"></i> Sign Out
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div
+        class="flex-grow h-full flex flex-col relative overflow-hidden bg-gradient-to-br from-[#0b0f19] to-slate-900/50">
+
+        <!-- Background Elements -->
+        <div
+            class="absolute top-0 right-0 w-[500px] h-[500px] bg-indigo-500/5 blur-[150px] rounded-full pointer-events-none">
+        </div>
+
+        <!-- Top Header -->
+        <header class="h-20 glass border-b border-white/5 flex items-center justify-between px-6 z-40">
+            <div class="flex items-center gap-4">
+                <button class="md:hidden text-slate-400 hover:text-white" onclick="toggleSidebar()">
+                    <i class="ph ph-list text-2xl"></i>
+                </button>
+                <div class="relative hidden sm:block">
+                    <i class="ph ph-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500"></i>
+                    <input type="text" placeholder="Search courses..."
+                        class="bg-slate-900/50 border border-slate-700/50 rounded-lg pl-10 pr-4 py-2 text-sm text-white focus:outline-none focus:border-indigo-500 w-64 transition-all">
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <button class="relative p-2 text-slate-400 hover:text-white transition-colors">
+                    <i class="ph ph-bell text-xl"></i>
+                </button>
+                <div class="flex items-center gap-3 pl-4 border-l border-white/10">
+                    <div class="hidden sm:block text-right">
+                        <p class="text-sm font-bold text-white">Admin</p>
+                        <p class="text-xs text-indigo-400">System Manager</p>
+                    </div>
+                    <img src="https://i.pravatar.cc/150?img=8" alt="Admin"
+                        class="w-10 h-10 rounded-xl border border-indigo-500/30">
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Dashboard View -->
+        <main class="flex-grow p-6 overflow-y-auto custom-scrollbar relative z-10">
+
+            <!-- Welcome Row -->
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+                <div>
+                    <h1 class="text-2xl font-bold text-white font-outfit">Dashboard Overview</h1>
+                    <p class="text-slate-400 text-sm">Monitor platform metrics and manage content.</p>
+                </div>
+                <button onclick="toggleModal('add-course-modal')"
+                    class="btn-primary py-2.5 px-5 flex items-center justify-center gap-2 text-sm">
+                    <i class="ph-bold ph-plus"></i> Add New Course
+                </button>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <!-- Stat Card 1 -->
+                <div class="glass-card rounded-2xl p-6 border border-white/5">
+                    <div class="flex justify-between items-start mb-4">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-400">
+                            <i class="ph-fill ph-users text-2xl"></i>
+                        </div>
+                        <span
+                            class="flex items-center text-xs text-green-400 font-medium bg-green-500/10 px-2 py-1 rounded-full">
+                            <i class="ph-bold ph-trend-up mr-1"></i> +12%
+                        </span>
+                    </div>
+                    <h3 class="text-3xl font-bold text-white mb-1">2,450</h3>
+                    <p class="text-slate-400 text-sm">Total Students</p>
+                </div>
+
+                <!-- Stat Card 2 -->
+                <div class="glass-card rounded-2xl p-6 border border-white/5">
+                    <div class="flex justify-between items-start mb-4">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-400">
+                            <i class="ph-fill ph-books text-2xl"></i>
+                        </div>
+                        <span
+                            class="flex items-center text-xs text-green-400 font-medium bg-green-500/10 px-2 py-1 rounded-full">
+                            <i class="ph-bold ph-trend-up mr-1"></i> +3
+                        </span>
+                    </div>
+                    <h3 class="text-3xl font-bold text-white mb-1">42</h3>
+                    <p class="text-slate-400 text-sm">Active Courses</p>
+                </div>
+
+                <!-- Stat Card 3 -->
+                <div class="glass-card rounded-2xl p-6 border border-white/5">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-pink-500/10 flex items-center justify-center text-pink-400">
+                            <i class="ph-fill ph-certificate text-2xl"></i>
+                        </div>
+                        <span
+                            class="flex items-center text-xs text-green-400 font-medium bg-green-500/10 px-2 py-1 rounded-full">
+                            <i class="ph-bold ph-trend-up mr-1"></i> +24%
+                        </span>
+                    </div>
+                    <h3 class="text-3xl font-bold text-white mb-1">890</h3>
+                    <p class="text-slate-400 text-sm">Certificates Issued</p>
+                </div>
+
+                <!-- Stat Card 4 -->
+                <div class="glass-card rounded-2xl p-6 border border-white/5">
+                    <div class="flex justify-between items-start mb-4">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400">
+                            <i class="ph-fill ph-currency-dollar text-2xl"></i>
+                        </div>
+                        <span
+                            class="flex items-center text-xs text-slate-400 font-medium bg-white/5 px-2 py-1 rounded-full">
+                            Stable
+                        </span>
+                    </div>
+                    <h3 class="text-3xl font-bold text-white mb-1">$12.5k</h3>
+                    <p class="text-slate-400 text-sm">Monthly Revenue</p>
+                </div>
+            </div>
+
+            <!-- Recent Courses Table -->
+            <div class="glass-card rounded-2xl border border-white/5 overflow-hidden">
+                <div class="p-6 border-b border-white/5 flex justify-between items-center">
+                    <h2 class="text-lg font-bold text-white font-outfit">Recent Courses</h2>
+                    <a href="#" class="text-sm text-indigo-400 hover:text-indigo-300 transition-colors">View All</a>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm text-slate-400">
+                        <thead
+                            class="bg-slate-800/50 text-xs uppercase font-medium text-slate-500 border-b border-white/5">
+                            <tr>
+                                <th scope="col" class="px-6 py-4">Course Title</th>
+                                <th scope="col" class="px-6 py-4">Category</th>
+                                <th scope="col" class="px-6 py-4">Instructor</th>
+                                <th scope="col" class="px-6 py-4">Status</th>
+                                <th scope="col" class="px-6 py-4 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-white/5">
+                            <tr class="hover:bg-white/[0.02] transition-colors">
+                                <td class="px-6 py-4 font-medium text-white flex items-center gap-3">
+                                    <div
+                                        class="w-10 h-10 rounded-lg bg-indigo-500/20 flex items-center justify-center text-indigo-400">
+                                        <i class="ph-fill ph-brain"></i>
+                                    </div>
+                                    Introduction to Applied AI
+                                </td>
+                                <td class="px-6 py-4">Artificial Intelligence</td>
+                                <td class="px-6 py-4">Syed Kumail Haider</td>
+                                <td class="px-6 py-4">
+                                    <span
+                                        class="px-2.5 py-1 rounded-full text-xs font-medium bg-green-500/10 text-green-400 border border-green-500/20">Active</span>
+                                </td>
+                                <td class="px-6 py-4 text-right space-x-2">
+                                    <button class="text-slate-400 hover:text-indigo-400 transition-colors"><i
+                                            class="ph ph-pencil-simple text-lg"></i></button>
+                                    <button class="text-slate-400 hover:text-red-400 transition-colors"><i
+                                            class="ph ph-trash text-lg"></i></button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-white/[0.02] transition-colors">
+                                <td class="px-6 py-4 font-medium text-white flex items-center gap-3">
+                                    <div
+                                        class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center text-purple-400">
+                                        <i class="ph-fill ph-code"></i>
+                                    </div>
+                                    Full-Stack Web Bootcamp
+                                </td>
+                                <td class="px-6 py-4">Web Development</td>
+                                <td class="px-6 py-4">Sakyandar Hayat Baba</td>
+                                <td class="px-6 py-4">
+                                    <span
+                                        class="px-2.5 py-1 rounded-full text-xs font-medium bg-green-500/10 text-green-400 border border-green-500/20">Active</span>
+                                </td>
+                                <td class="px-6 py-4 text-right space-x-2">
+                                    <button class="text-slate-400 hover:text-indigo-400 transition-colors"><i
+                                            class="ph ph-pencil-simple text-lg"></i></button>
+                                    <button class="text-slate-400 hover:text-red-400 transition-colors"><i
+                                            class="ph ph-trash text-lg"></i></button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-white/[0.02] transition-colors">
+                                <td class="px-6 py-4 font-medium text-white flex items-center gap-3">
+                                    <div
+                                        class="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center text-blue-400">
+                                        <i class="ph-fill ph-file-code"></i>
+                                    </div>
+                                    Python for Data Science
+                                </td>
+                                <td class="px-6 py-4">Programming</td>
+                                <td class="px-6 py-4">Syed Kumail Haider</td>
+                                <td class="px-6 py-4">
+                                    <span
+                                        class="px-2.5 py-1 rounded-full text-xs font-medium bg-yellow-500/10 text-yellow-400 border border-yellow-500/20">Draft</span>
+                                </td>
+                                <td class="px-6 py-4 text-right space-x-2">
+                                    <button class="text-slate-400 hover:text-indigo-400 transition-colors"><i
+                                            class="ph ph-pencil-simple text-lg"></i></button>
+                                    <button class="text-slate-400 hover:text-red-400 transition-colors"><i
+                                            class="ph ph-trash text-lg"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Add Course Modal -->
+    <div id="add-course-modal" class="fixed inset-0 z-[100] hidden items-center justify-center">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="toggleModal('add-course-modal')"></div>
+
+        <!-- Modal Content -->
+        <div
+            class="glass-card w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl border border-white/10 shadow-2xl relative z-10 p-6 sm:p-8 m-4 custom-scrollbar">
+
+            <div class="flex justify-between items-center mb-6 pb-4 border-b border-white/5">
+                <h2 class="text-2xl font-bold text-white font-outfit">Add New Course</h2>
+                <button onclick="toggleModal('add-course-modal')"
+                    class="text-slate-400 hover:text-white transition-colors">
+                    <i class="ph ph-x text-2xl"></i>
+                </button>
+            </div>
+
+            <form class="space-y-6"
+                onsubmit="event.preventDefault(); toggleModal('add-course-modal'); alert('Course saved (UI mock)');">
+
+                <div class="space-y-2">
+                    <label class="text-sm font-medium text-slate-300 ml-1">Course Title</label>
+                    <input type="text" required
+                        class="w-full bg-slate-900/50 border border-slate-700/50 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors"
+                        placeholder="e.g. Advanced Neural Networks">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium text-slate-300 ml-1">Category</label>
+                        <select
+                            class="w-full bg-slate-900/50 border border-slate-700/50 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-indigo-500 transition-colors appearance-none"
+                            style="background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2394a3b8%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E'); background-repeat: no-repeat; background-position: right 1rem top 50%; background-size: 0.65rem auto;">
+                            <option value="ai">Artificial Intelligence</option>
+                            <option value="web">Web Development</option>
+                            <option value="python">Programming / Python</option>
+                            <option value="data">Data Science</option>
+                        </select>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium text-slate-300 ml-1">Instructor</label>
+                        <select
+                            class="w-full bg-slate-900/50 border border-slate-700/50 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-indigo-500 transition-colors appearance-none"
+                            style="background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2394a3b8%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E'); background-repeat: no-repeat; background-position: right 1rem top 50%; background-size: 0.65rem auto;">
+                            <option value="kumail">Syed Kumail Haider</option>
+                            <option value="sakyandar">Sakyandar Hayat Baba</option>
+                            <option value="latif">Abdul Latif</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="text-sm font-medium text-slate-300 ml-1">Description</label>
+                    <textarea required rows="3"
+                        class="w-full bg-slate-900/50 border border-slate-700/50 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors resize-none"
+                        placeholder="Provide a brief overview of the course..."></textarea>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="text-sm font-medium text-slate-300 ml-1">Course Image URL</label>
+                    <input type="url"
+                        class="w-full bg-slate-900/50 border border-slate-700/50 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors"
+                        placeholder="https://images.unsplash.com/...">
+                </div>
+
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium text-slate-300 ml-1">Price</label>
+                        <input type="text"
+                            class="w-full bg-slate-900/50 border border-slate-700/50 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors"
+                            placeholder="e.g. Free, $49.99">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium text-slate-300 ml-1">Status</label>
+                        <select
+                            class="w-full bg-slate-900/50 border border-slate-700/50 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-indigo-500 transition-colors appearance-none"
+                            style="background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2394a3b8%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E'); background-repeat: no-repeat; background-position: right 1rem top 50%; background-size: 0.65rem auto;">
+                            <option value="active">Active (Published)</option>
+                            <option value="draft">Draft</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="pt-6 border-t border-white/5 flex gap-4 justify-end">
+                    <button type="button" onclick="toggleModal('add-course-modal')"
+                        class="px-6 py-3 rounded-xl border border-white/10 hover:bg-white/5 text-slate-300 font-medium transition-colors">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn-primary">
+                        Save Course
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Script for sidebar and modal -->
+    <script>
+        // Sidebar Toggle
+        const sidebar = document.getElementById('admin-sidebar');
+        function toggleSidebar() {
+            if (sidebar.classList.contains('-translate-x-full')) {
+                sidebar.classList.remove('-translate-x-full');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+            }
+        }
+
+        // Modal Toggle
+        function toggleModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+    </script>
+</body>
+
+</html>
